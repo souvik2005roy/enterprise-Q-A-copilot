@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="version" content="2.0">
+  <meta name="date" content="2026-01-15">
+  <title>Nimbus Platform 2.0 Release Notes</title>
+  <style>body { font-family: sans-serif; } .cookie-banner { position: fixed; }</style>
+  <script>window.analytics = {track: function () {}}; console.log("tracking loaded");</script>
+</head>
+<body>
+  <div class="cookie-banner">We use cookies to improve your experience. <button>Accept all</button></div>
+  <header><nav><a href="/">Home</a> | <a href="/docs">Docs</a> | <a href="/pricing">Pricing</a> | <a href="/login">Sign in</a></nav></header>
+  <div class="breadcrumb">Docs / Release Notes / 2.0</div>
+  <main>
+    <h1>Release Notes: Nimbus Platform 2.0 (January 2026)</h1>
+    <p>Release 2.0 was published on January 15, 2026. It introduces higher API throughput, a new overage billing
+    model, audit log export and SCIM provisioning. Changes take effect on the dates stated in each section.</p>
+
+    <h2>API Rate Limit Changes</h2>
+    <p>Effective 2026-02-01, the API rate limit is increased to <strong>2,500 API requests per minute</strong> per
+    organization on all plans. Requests above the new limit continue to return HTTP 429 with error code
+    ERR-429-RATE.</p>
+    <p>Clients do not need to change their integration; the new limit is applied automatically.</p>
+
+    <h2>Overage Billing Update</h2>
+    <p>Starting with the February 2026 billing cycle, overage above the monthly included API request quota is billed
+    at <strong>$0.0015 per API request</strong>. Overage charges are now invoiced weekly instead of at the end of
+    the billing cycle, so that large usage spikes are visible sooner.</p>
+
+    <h2>New Features</h2>
+    <h3>Audit Log Export</h3>
+    <p>Organization Owners and Admins can export audit logs as CSV or JSON from Admin Console &gt; Security &gt;
+    Audit Logs. Exports cover up to 365 days of history.</p>
+    <h3>SCIM 2.0 Provisioning</h3>
+    <p>Enterprise plans can provision and deprovision users automatically through SCIM 2.0 from Okta or Microsoft
+    Entra ID. SCIM requires SSO to be configured first.</p>
+
+    <h2>Deprecations</h2>
+    <ul>
+      <li>Legacy v1 API keys are deprecated and will stop working on 2026-06-30. Rotate to scoped v2 tokens before
+      that date.</li>
+      <li>The /v1/reports endpoint is replaced by /v2/analytics.</li>
+    </ul>
+
+    <h2>Known Issues</h2>
+    <table>
+      <tr><th>Issue</th><th>Workaround</th></tr>
+      <tr><td>Audit log export may time out for ranges longer than 180 days</td><td>Export in two smaller date ranges</td></tr>
+      <tr><td>SCIM group renames are not propagated</td><td>Rename the group manually in Admin Console</td></tr>
+    </table>
+  </main>
+  <aside class="sidebar"><h4>Related articles</h4><p>Read our latest blog post about cloud cost optimization!</p></aside>
+  <footer><p>&copy; 2026 Nimbus Inc. All rights reserved. Privacy | Terms</p></footer>
+</body>
+</html>

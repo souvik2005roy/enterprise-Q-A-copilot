@@ -1,0 +1,50 @@
+Title: Nimbus Troubleshooting FAQ
+Version: 3.2
+Last Updated: 2026-01-20
+Owner: Customer Support Engineering
+
+ERROR CODES
+
+ERR-403-AUTH
+------------
+ERR-403-AUTH means the request was authenticated but is not authorized. The API token lacks the required scope,
+or the user's role does not permit the action. To resolve it, regenerate the API token with the correct scopes in
+Admin Console > Developer > API Tokens, or ask an Organization Admin to grant a role with the needed permission.
+
+ERR-429-RATE
+------------
+ERR-429-RATE means the organization exceeded its API rate limit. Retry after the number of seconds given in the
+Retry-After response header and add exponential backoff to your client.
+
+ERR-502-GW
+----------
+ERR-502-GW is returned when the upstream gateway does not respond. It is usually transient. Retry the request; if
+the error persists for more than 10 minutes, check the status page and open a support ticket.
+
+REQUEST TIMEOUT CONFIGURATION
+
+Staging Environment
+-------------------
+In the Staging environment the default request timeout is 60 seconds and the maximum allowed value is 120 seconds.
+To change it, set the environment variable STAGING_TIMEOUT_SECONDS on the service and redeploy. Changes apply on
+the next deployment.
+
+Production Environment
+----------------------
+In the Production environment the default request timeout is 30 seconds and the maximum allowed value is 90
+seconds. To change it, edit the request_timeout key in the prod.yaml configuration file and submit a change
+request; production timeout changes require approval from the platform on-call engineer.
+
+SSO LOGIN ISSUES
+
+SSO login loop
+--------------
+If users are redirected back to the login page repeatedly, clear browser cookies for the Nimbus domain and confirm
+that the identity provider clock is not skewed by more than 5 minutes. A skewed clock invalidates the SAML assertion.
+
+WEBHOOKS
+
+Webhook delivery failures
+-------------------------
+Failed webhook deliveries are retried 5 times with exponential backoff over approximately 2 hours. After the final
+retry the event is marked as failed and can be replayed from Admin Console > Developer > Webhooks.
